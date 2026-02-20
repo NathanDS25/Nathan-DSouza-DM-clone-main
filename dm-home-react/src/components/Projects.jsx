@@ -53,34 +53,58 @@ const ProjectCard = ({ image, title, desc }) => {
 };
 
 const Projects = () => {
+    const scrollRef = useRef(null);
+    const [isHovered, setIsHovered] = useState(false);
+
     const projects = [
         { title: '749 RESIDENCE', image: '/project-1.jpg', desc: 'Standing as the ultra-high net worth individuals residence of choice.' },
         { title: 'LAVIQ', image: '/project-2.jpg', desc: 'From the first step into the property to the least expected second of an hour.' },
         { title: 'SHAA ASOKE', image: '/project-3.jpg', desc: 'Every eye contact means a thousand words. Every element whispers sophisticated deliberation.' },
         { title: 'TELA THONGLOR', image: '/project-4.jpg', desc: 'Amidst bustling Thonglor comes the ultra-luxury residence meticulously designed.' },
-
+        { title: 'ICONSIAM', image: '/project-1.jpg', desc: 'The newest riverfront phenomenon of Chaophraya River.' },
     ];
 
+    useEffect(() => {
+        const carousel = scrollRef.current;
+        if (!carousel || isHovered) return;
+
+        const autoScroll = setInterval(() => {
+            if (carousel.scrollLeft >= carousel.scrollWidth - carousel.clientWidth - 1) {
+                carousel.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                carousel.scrollBy({ left: 350, behavior: 'smooth' });
+            }
+        }, 4000);
+
+        return () => clearInterval(autoScroll);
+    }, [isHovered]);
+
     return (
-        <section id="portfolio" className="py-32 bg-background">
+        <section id="portfolio" className="py-32 bg-background border-t border-foreground/5">
             <div className="container mx-auto px-6">
-                <div className="mb-16 reveal-hidden" id="projects-header">
-                    <h2 className="text-4xl font-medium tracking-tight text-foreground font-sans mb-4">RECENT PROJECTS</h2>
-                    <p className="text-2xl font-serif text-muted-foreground font-light italic">
-                        Enjoy our highlights of recent finished projects here.
-                    </p>
+                <div className="mb-20 flex flex-col md:flex-row justify-between items-end gap-8 reveal-hidden">
+                    <div>
+                        <h2 className="text-[10px] tracking-[0.5em] text-gold uppercase mb-4 font-semibold">Portfolio</h2>
+                        <h3 className="text-4xl md:text-5xl font-serif font-light mb-4 italic">Recent Projects</h3>
+                        <p className="text-xl font-serif text-muted-foreground font-light italic opacity-80">
+                            Enjoy our highlights of recent finished projects here.
+                        </p>
+                    </div>
+                    <a href="#" className="inline-block text-[10px] text-foreground border-b border-foreground/30 pb-2 tracking-[0.4em] hover:text-gold hover:border-gold transition-all uppercase font-semibold">VIEW ALL PROJECTS</a>
                 </div>
 
-                <div className="flex gap-12 overflow-x-auto pb-12 scrollbar-hide snap-x">
+                <div
+                    ref={scrollRef}
+                    onMouseEnter={() => setIsHovered(true)}
+                    onMouseLeave={() => setIsHovered(false)}
+                    className="flex gap-12 overflow-x-auto pb-12 scrollbar-hide snap-x cursor-grab active:cursor-grabbing"
+                    style={{ scrollBehavior: 'smooth' }}
+                >
                     {projects.map((p, i) => (
                         <div key={i} className="snap-center">
                             <ProjectCard {...p} />
                         </div>
                     ))}
-                </div>
-
-                <div className="mt-12">
-                    <a href="#" className="inline-block text-xs text-foreground border-b border-foreground pb-2 tracking-[0.2em] hover:text-gold hover:border-gold transition-all uppercase">VIEW ALL PROJECTS</a>
                 </div>
             </div>
         </section>

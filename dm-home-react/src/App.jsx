@@ -7,6 +7,8 @@ import Projects from './components/Projects';
 import Newsletter from './components/Newsletter';
 import Footer from './components/Footer';
 
+import Collections from './components/Collections';
+
 function App() {
   const [isDark, setIsDark] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -93,6 +95,7 @@ function App() {
 
       <main>
         <Hero />
+        <div className="reveal-hidden"><Collections /></div>
         <div className="reveal-hidden"><About /></div>
         <div className="reveal-hidden"><Brands /></div>
         <Projects />

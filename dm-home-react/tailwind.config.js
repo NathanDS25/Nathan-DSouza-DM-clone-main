@@ -73,6 +73,7 @@ export default {
             fontFamily: {
                 sans: ["Montserrat", "sans-serif"],
                 serif: ["Cormorant Garamond", "serif"],
+                script: ["Dancing Script", "cursive"],
             },
             keyframes: {
                 'fade-in': {

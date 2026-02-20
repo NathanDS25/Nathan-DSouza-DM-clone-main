@@ -45,38 +45,64 @@ const AnimatedStat = ({ end, suffix = '', label }) => {
 };
 
 const About = () => {
-    const imageRef = useRef(null);
+    const containerRef = useRef(null);
+
+    const images = [
+        { src: '/project-1.jpg', t: 25, l: 0, w: 48, speed: 0.15, side: -1 }, // Kitchen (Large Left)
+        { src: '/about-interior.jpg', t: 0, r: 0, w: 32, speed: -0.1, side: 1 }, // Blue Chair (Top Right)
+        { src: '/project-2.jpg', t: 22, l: 50, w: 14, speed: 0.25, side: 0 }, // Faucet (Center)
+        { src: '/project-4.jpg', t: 50, r: 0, w: 45, speed: -0.05, side: 1 }, // Lamps (Bottom Right)
+    ];
 
     useEffect(() => {
-        const handleScroll = () => {
-            if (imageRef.current) {
-                const rect = imageRef.current.parentElement.getBoundingClientRect();
-                const scrollPercent = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+        let frameId;
 
-                if (scrollPercent >= 0 && scrollPercent <= 1) {
-                    // Subtle parallax movement for the image inside its container
-                    const move = (scrollPercent - 0.5) * 80; // +/- 40px
-                    imageRef.current.style.transform = `translateY(${move}px) scale(1.1)`;
-                }
-            }
+        const update = () => {
+            if (!containerRef.current) return;
+            const rect = containerRef.current.getBoundingClientRect();
+            const viewportHeight = window.innerHeight;
+
+            // Progress is 0 when container is below viewport, 1 when it's mostly in view
+            const startPoint = viewportHeight;
+            const endPoint = -rect.height * 0.2;
+            const progress = Math.max(0, Math.min(1, (startPoint - rect.top) / (startPoint - endPoint)));
+
+            const imgEls = containerRef.current.querySelectorAll('.parallax-img');
+            imgEls.forEach((el, i) => {
+                const cfg = images[i];
+                // Vertical Parallax: Images move at different vertical speeds
+                const y = (1 - progress) * 600 * cfg.speed;
+                // Horizontal Join: Images slide in from their respective sides
+                const x = (1 - progress) * 200 * cfg.side;
+
+                el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+                // Smooth fade in as they join
+                el.style.opacity = Math.max(0, Math.min(1, progress * 4));
+            });
+
+            frameId = requestAnimationFrame(update);
         };
 
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+
+        return () => {
+            window.removeEventListener('scroll', update);
+            cancelAnimationFrame(frameId);
+        };
     }, []);
 
     return (
-        <section id="about" className="py-32 md:py-48 bg-background relative z-10">
-            <div className="container mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
-
-                {/* Left Content */}
-                <div className="reveal-hidden">
+        <section id="about" className="py-64 bg-background relative z-10 overflow-hidden">
+            <div className="container mx-auto px-8">
+                {/* Headline Section */}
+                <div className="max-w-4xl mb-48 reveal-hidden">
                     <div className="flex flex-wrap gap-16 mb-20">
                         <AnimatedStat end={29} label="YEARS" />
                         <AnimatedStat end={30} suffix="+" label="BRANDS" />
                     </div>
 
-                    <p className="text-3xl md:text-5xl font-serif font-light leading-tight text-foreground mb-16 italic">
+                    <p className="text-4xl md:text-6xl font-serif font-light leading-tight text-foreground mb-12 italic">
                         "Our expertise is to cater every bit of fulfillment and to create sumptuous delights to your luxury home living."
                     </p>
 
@@ -89,17 +115,27 @@ const About = () => {
                     </a>
                 </div>
 
-                {/* Right Image with Inner Parallax */}
-                <div className="relative overflow-hidden aspect-[4/5] md:aspect-square group rounded-sm shadow-2xl">
-                    <img
-                        ref={imageRef}
-                        src="/about-interior.jpg"
-                        alt="Interior"
-                        className="absolute -top-[10%] left-0 w-full h-[120%] object-cover transition-transform duration-300 ease-out will-change-transform"
-                    />
-                    <div className="absolute inset-0 border-[20px] border-background/10 pointer-events-none group-hover:border-background/5 transition-all duration-700"></div>
+                {/* Parallax Joining Container */}
+                <div ref={containerRef} className="relative h-[900px] w-full mt-20">
+                    {images.map((img, i) => (
+                        <div
+                            key={i}
+                            className="parallax-img absolute shadow-2xl overflow-hidden will-change-transform"
+                            style={{
+                                top: `${img.t}%`,
+                                [img.l !== undefined ? 'left' : 'right']: `${img.l ?? img.r}%`,
+                                width: `${img.w}%`,
+                                opacity: 0
+                            }}
+                        >
+                            <img
+                                src={img.src}
+                                alt=""
+                                className="w-full h-full object-cover grayscale-[0.3] hover:grayscale-0 transition-all duration-1000"
+                            />
+                        </div>
+                    ))}
                 </div>
-
             </div>
         </section>
     );
