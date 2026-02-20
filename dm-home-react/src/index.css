@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 10% 98%;
+    --foreground: 30 5% 12%;
+    --card: 30 10% 96%;
+    --card-foreground: 30 5% 12%;
+    --popover: 30 10% 98%;
+    --popover-foreground: 30 5% 12%;
+    --primary: 30 5% 12%;
+    --primary-foreground: 30 10% 98%;
+    --secondary: 30 8% 92%;
+    --secondary-foreground: 30 5% 20%;
+    --muted: 30 8% 90%;
+    --muted-foreground: 30 5% 45%;
+    --accent: 38 60% 55%;
+    --accent-foreground: 30 10% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 30 10% 88%;
+    --input: 30 10% 88%;
+    --ring: 38 60% 55%;
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --gold: 38 60% 55%;
+    --gold-light: 38 50% 70%;
+    --charcoal: 30 5% 12%;
+    --charcoal-light: 30 5% 25%;
+    --cream: 30 15% 95%;
+    --warm-white: 30 10% 98%;
+  }
+
+  .dark {
+    --background: 30 5% 12%;
+    --foreground: 30 10% 98%;
+    --card: 30 5% 15%;
+    --card-foreground: 30 10% 98%;
+    --popover: 30 5% 12%;
+    --popover-foreground: 30 10% 98%;
+    --primary: 30 10% 98%;
+    --primary-foreground: 30 5% 12%;
+    --secondary: 30 5% 20%;
+    --secondary-foreground: 30 10% 98%;
+    --muted: 30 5% 20%;
+    --muted-foreground: 30 5% 60%;
+    --accent: 38 60% 55%;
+    --accent-foreground: 30 10% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 30 5% 20%;
+    --input: 30 5% 20%;
+    --ring: 38 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased scroll-smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes maskReveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes bounce {
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-10px);
+  }
+
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-reveal {
+  animation: maskReveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.animate-bounce-slow {
+  animation: bounce 2s infinite;
+}
+
+/* Scroll Reveal base state */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Utilities */
+.text-gold {
+  color: hsl(var(--gold));
+}
+
+.bg-gold {
+  background-color: hsl(var(--gold));
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
